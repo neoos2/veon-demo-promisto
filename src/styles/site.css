@@ -1,0 +1,138 @@
+/* ProMisto — page-wide styles. Every colour, font and space comes from tokens.css. */
+body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  font-synthesis: none;
+}
+@media (max-width: 39.99rem) {
+  body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px)); }
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-head);
+  letter-spacing: -0.02em;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { text-wrap: balance; }
+h2 { font-size: var(--text-section); max-width: 22ch; }
+h3 { font-size: var(--text-title); }
+p { margin: 0; }
+ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+.nowrap { white-space: nowrap; }
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { scrollbar-color: var(--color-muted) var(--color-bg); }
+
+/* Focus: graphite ring on light fields, lime ring on dark and green fields (concept.md «Кнопки»). */
+:focus-visible { outline: var(--stroke) solid var(--color-focus); outline-offset: 2px; }
+.field-dark, .field-green { --color-focus: var(--color-accent); }
+
+/* Section rhythm: the outer element owns the field colour and block padding, .container the width. */
+.field { padding-block: var(--section-gap); }
+.field-plaster { background: var(--color-bg); color: var(--color-text); }
+.field-white { background: var(--color-surface); color: var(--color-text); }
+.field-lime { background: var(--color-accent); color: var(--color-accent-ink); }
+.field-dark { background: var(--color-dark); color: var(--color-on-dark); }
+.field-green { background: var(--color-primary); color: var(--color-on-primary); }
+
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+}
+@media (min-width: 60rem) {
+  .grid12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 40ch; }
+.muted { color: var(--color-muted); }
+.field-dark .muted { color: var(--color-muted-on-dark); }
+
+/* Buttons: 52px, radius 2px, one label line. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: var(--control-h);
+  padding: 0 var(--space-md);
+  border: var(--stroke) solid transparent;
+  border-radius: var(--radius);
+  font: var(--weight-strong) var(--text-md) / 1.2 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+/* Hover: a second fill slides in from the left (transform only), effect 5 in concept.md. */
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--btn-hover);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.btn:active { transform: scale(.98); }
+.btn--green { --btn-bg: var(--color-primary); --btn-ink: var(--color-on-primary); --btn-hover: var(--color-dark); }
+.btn--lime { --btn-bg: var(--color-accent); --btn-ink: var(--color-accent-ink); --btn-hover: var(--color-on-dark); }
+.btn--dark { --btn-bg: var(--color-dark); --btn-ink: var(--color-on-dark); --btn-hover: var(--color-primary); }
+.btn--line-light { --btn-bg: transparent; --btn-ink: var(--color-on-dark); --btn-hover: var(--color-on-dark); border-color: var(--color-on-dark); }
+.btn--line-dark { --btn-bg: transparent; --btn-ink: var(--color-text); --btn-hover: var(--color-text); border-color: var(--color-text); }
+@media (hover: hover) {
+  .btn:hover::before { transform: scaleX(1); }
+  .btn--line-light:hover { color: var(--color-dark); }
+  .btn--line-dark:hover { color: var(--color-on-dark); }
+}
+@media (pointer: coarse) { .btn { min-height: 3.25rem; } }
+
+/* Text link: secondary action, underlined. */
+.textlink {
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-thickness var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+@media (hover: hover) { .textlink:hover { text-decoration-thickness: 3px; } }
+
+/* FutureLink in this design: a dashed outline label, quiet, clearly not a working link. */
+.future-link {
+  gap: var(--space-xs);
+  min-height: 2.75rem;
+  font-weight: var(--weight-strong);
+  color: inherit;
+  text-decoration: underline dashed 1px;
+  text-underline-offset: 0.3em;
+  opacity: .82;
+}
+.future-link .future-link__note[aria-hidden="true"] {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  font-size: var(--text-sm);
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.field-dark .future-link .future-link__note[aria-hidden="true"],
+.field-green .future-link .future-link__note[aria-hidden="true"] { background: var(--color-on-dark); color: var(--color-dark); }
+
+/* Disabled and not-yet-built states: one look for both. */
+.btn:disabled, .future-link[aria-disabled="true"] { cursor: not-allowed; }
+.btn:disabled { opacity: .55; }
+
+/* Plaster/graphite visually hidden helper comes from global.css (.visually-hidden). */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before, .textlink { transition: none; }
+  .btn:active { transform: none; }
+}
+.skip-link { padding: var(--space-sm) var(--space-md); z-index: var(--z-menu); }

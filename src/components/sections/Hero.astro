@@ -1,0 +1,129 @@
+---
+// hero — plaster field, H1 across the grid, panorama of real facades, lime price plaque half over the photo edge.
+// 390: H1 → lead → plaque → 4:5 photo → facts (concept.md «Перший екран»).
+import Section from "../Section.astro";
+---
+<Section id="hero" class="hero field-plaster">
+  <div class="container grid12 hero__top">
+    <h1 class="hero__h1" data-rec="R-011,SE-R-002">Сітіхауси 55&nbsp;і&nbsp;77&nbsp;м² у&nbsp;закритому містечку біля Броварів</h1>
+    <div class="hero__aside">
+      <p class="lead hero__lead">PROMISTO в с.&nbsp;Перемога: закритий простір на 400&nbsp;сімей, 20&nbsp;хвилин від метро «Лісова».</p>
+      <ul class="hero__facts" aria-label="Коротко про містечко">
+        <li>Містечко газифіковане</li>
+        <li>5 хвилин від Броварів</li>
+        <li>Перший внесок від 30%</li>
+        <li class="hero__award muted">Відзнака «Український будівельний олімп»: кращий проєкт столичного передмістя</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container hero__plaque-wrap">
+    <div class="plaque" data-rec="R-014,MA-R-002" role="group" aria-label="Ціна сітіхауса 55 м²">
+      <p class="plaque__what">Сітіхаус 55&nbsp;м²</p>
+      <p class="plaque__price num">від 33&nbsp;250&nbsp;$</p>
+      <p class="plaque__uah num">1&nbsp;496&nbsp;250&nbsp;грн при повній оплаті</p>
+      <div class="plaque__actions">
+        <a class="btn btn--dark" href="#visit">Записатися на показ</a>
+        <a class="textlink" href="#homes">Порівняти будинки</a>
+      </div>
+    </div>
+  </div>
+
+  <figure class="hero__photo">
+    <picture>
+      <source media="(min-width: 40rem)" type="image/avif"
+        srcset="img/hero-wide-1280.avif 1280w, img/hero-wide-1920.avif 1920w, img/hero-wide-2560.avif 2560w, img/hero-wide-640.avif 640w"
+        sizes="100vw" width="2560" height="1097" />
+      <source media="(min-width: 40rem)" type="image/webp"
+        srcset="img/hero-wide-1280.webp 1280w, img/hero-wide-1920.webp 1920w, img/hero-wide-2560.webp 2560w, img/hero-wide-640.webp 640w"
+        sizes="100vw" width="2560" height="1097" />
+      <source type="image/avif" srcset="img/hero-tall-480.avif 480w, img/hero-tall-800.avif 800w, img/hero-tall-1080.avif 1080w"
+        sizes="100vw" width="1080" height="1347" />
+      <source type="image/webp" srcset="img/hero-tall-480.webp 480w, img/hero-tall-800.webp 800w, img/hero-tall-1080.webp 1080w"
+        sizes="100vw" width="1080" height="1347" />
+      <img src="img/hero-tall-800.webp" width="1080" height="1347" fetchpriority="high" decoding="async"
+        alt="Ряд двоповерхових сітіхаусів PROMISTO: лаймові, кремові й цегляні фасади під двосхилими дахами, газон перед будинками" />
+    </picture>
+  </figure>
+
+  <div class="container hero__more">
+    <ul class="hero__facts-m">
+      <li>Містечко газифіковане</li>
+      <li>5 хвилин від Броварів</li>
+      <li>Перший внесок від 30%</li>
+    </ul>
+    <p class="muted">Відзнака «Український будівельний олімп»: кращий проєкт столичного передмістя</p>
+  </div>
+</Section>
+
+<style>
+  .hero { padding-block: var(--space-lg) 0; }
+  .hero__top { row-gap: var(--space-md); align-items: end; }
+  .hero__h1 {
+    grid-column: 1 / -1;
+    overflow-wrap: break-word;
+    min-width: 0;
+    font-size: var(--text-display);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    max-width: 17ch;
+    text-wrap: balance;
+  }
+  .hero__aside { grid-column: 1 / -1; display: grid; gap: var(--space-md); }
+  .hero__facts { display: none; }
+
+  .hero__plaque-wrap { position: relative; z-index: var(--z-raised); margin-top: var(--space-md); }
+  .plaque {
+    background: var(--color-accent); color: var(--color-text);
+    padding: var(--space-md);
+    display: grid; gap: var(--space-2xs);
+  }
+  .plaque__what { font-weight: var(--weight-strong); }
+  .plaque__price {
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: var(--text-section); line-height: 1; letter-spacing: -0.02em;
+  }
+  .plaque__uah { font-size: var(--text-sm); }
+  .plaque__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin-top: var(--space-sm); }
+  .plaque__actions .btn { flex: 1 1 100%; }
+  .plaque__actions .textlink { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  .hero__photo { margin-top: var(--space-md); }
+  .hero__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+  /* Phones: facts and award go under the photo as a quiet list (the aside copy is hidden). */
+  .hero__more { display: grid; gap: var(--space-sm); padding-block: var(--space-md) var(--space-lg); font-size: var(--text-sm); }
+  .hero__facts-m { display: grid; border-top: 1px solid var(--color-rule); }
+  .hero__facts-m li { padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); font-weight: var(--weight-strong); font-size: var(--text-md); }
+
+  @media (min-width: 40rem) {
+    .hero__photo img { aspect-ratio: 21 / 9; }
+    .plaque { max-width: 26rem; }
+    .plaque__actions .btn { flex: 0 0 auto; }
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      padding-top: var(--space-lg);
+      display: grid; grid-template-rows: auto auto minmax(14rem, 1fr);
+      min-height: calc(100svh - var(--header-h));
+    }
+    .hero__h1 { grid-column: 1 / span 8; max-width: none; }
+    .hero__aside { grid-column: 9 / span 4; gap: var(--space-sm); padding-bottom: 0.4em; }
+    .hero__facts { display: grid; border-top: 1px solid var(--color-rule); }
+    .hero__facts li { padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); font-weight: var(--weight-strong); }
+    .hero__facts .hero__award { border-bottom: 0; font-weight: var(--weight-body); font-size: var(--text-sm); }
+    .hero__more { display: none; }
+    .hero__plaque-wrap { margin-top: var(--space-lg); }
+    .plaque { padding: var(--space-md) var(--space-lg); max-width: none; width: calc((100% - 3 * var(--gap-columns)) / 12 * 4 + 3 * var(--gap-columns)); min-width: 24rem; }
+    .hero__photo { position: relative; margin-top: calc(-1 * (var(--space-3xl) + var(--space-lg))); min-height: 14rem; }
+    .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 62%; }
+  }
+
+  /* Effect 1: «roofs grow» — the panorama opens bottom-up once; text is in place from the first paint. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__photo img { animation: roofs-rise 600ms var(--ease-out) both; }
+    @media (min-width: 60rem) { .hero__photo img { animation-duration: 900ms; } }
+  }
+  @keyframes roofs-rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+</style>

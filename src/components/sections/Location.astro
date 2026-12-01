@@ -1,0 +1,120 @@
+---
+// location — graphite field, a route line Лісова → Бровари → PROMISTO (C-011). Vertical on phones.
+import Section from "../Section.astro";
+import { contacts } from "../../data/site";
+---
+<Section id="location" class="location field field-dark">
+  <div class="container">
+    <h2>Як доїхати до PROMISTO</h2>
+
+    <div class="route" data-reveal>
+      <p class="route__total">20 хвилин від метро «Лісова»</p>
+      <p class="route__last">5 хвилин від Броварів</p>
+      <div class="route__line" aria-hidden="true"></div>
+      <ol class="route__stops">
+        <li class="stop stop--a"><span class="stop__name">Метро «Лісова»</span><span class="stop__note">Київ</span></li>
+        <li class="stop stop--b"><span class="stop__name">Бровари</span></li>
+        <li class="stop stop--c"><span class="stop__name">PROMISTO</span><span class="stop__note">с. Перемога</span></li>
+      </ol>
+    </div>
+
+    <div class="location__visit">
+      <p><span class="muted">Відділ продажу:</span> {contacts.address}</p>
+      <a class="btn btn--lime" href={contacts.map} rel="noopener">Прокласти маршрут</a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .location h2 { margin-bottom: var(--space-xl); }
+  .route {
+    --tick: var(--stroke);
+    display: grid;
+    grid-template-columns: var(--stroke) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: var(--space-md);
+    position: relative;
+  }
+  .route__line { grid-column: 1; grid-row: 1 / -1; background: var(--color-accent); width: var(--stroke); }
+  .route__stops { display: contents; }
+  .route__total, .route__last {
+    font-size: var(--text-sm); color: var(--color-muted-on-dark);
+    padding: var(--space-2xs) 0 var(--space-2xs) var(--space-sm);
+    border-left: 1px solid var(--color-muted-on-dark);
+    grid-column: 2;
+  }
+  .route__total { grid-row: 1 / span 4; align-self: stretch; margin-left: calc(-1 * var(--space-md) + var(--space-xs)); border: 0; padding: 0; display: none; }
+  .stop { grid-column: 2; display: grid; gap: var(--space-2xs); padding-block: var(--space-md); position: relative; }
+  .stop::before {
+    content: ""; position: absolute; left: calc(-1 * var(--space-md) - var(--space-xs)); top: calc(var(--space-md) + 0.6em);
+    width: calc(var(--space-xs) * 2 + var(--stroke)); height: var(--stroke); background: var(--color-brand);
+  }
+  .stop--a { grid-row: 1; }
+  .stop--b { grid-row: 2; }
+  .route__last { grid-row: 3; margin-block: var(--space-xs); }
+  .stop--c { grid-row: 4; }
+  .stop__name { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-title); line-height: 1.1; }
+  .stop__note { font-size: var(--text-sm); color: var(--color-muted-on-dark); }
+  .stop--c .stop__name { color: var(--color-brand); }
+
+  .location__visit {
+    display: grid; gap: var(--space-md); justify-items: start;
+    margin-top: var(--space-xl); padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-rule-dark);
+  }
+
+  /* Phone: the whole-route label sits above the line. */
+  @media (max-width: 59.99rem) {
+    .route { grid-template-rows: auto auto auto auto auto; }
+    .route__total { display: block; grid-column: 1 / -1; grid-row: 1; margin: 0 0 var(--space-sm); font-size: var(--text-md); color: var(--color-on-dark); font-weight: var(--weight-strong); }
+    .route__line { grid-row: 2 / -1; }
+    .stop--a { grid-row: 2; } .stop--b { grid-row: 3; } .route__last { grid-row: 4; } .stop--c { grid-row: 5; }
+  }
+
+  @media (min-width: 60rem) {
+    .location h2 { margin-bottom: var(--space-2xl); }
+    .route {
+      grid-template-columns: 3fr 1fr;
+      grid-template-rows: auto auto var(--stroke) auto;
+      column-gap: 0;
+    }
+    .route__total {
+      display: block; grid-column: 1 / -1; grid-row: 1; margin: 0 0 var(--space-sm);
+      padding: var(--space-xs) 0 0; border: 0; border-top: 1px solid var(--color-muted-on-dark);
+      font-size: var(--text-lead); color: var(--color-on-dark); font-weight: var(--weight-strong);
+    }
+    .route__last {
+      grid-column: 2; grid-row: 2; margin: 0 0 var(--space-md);
+      padding: var(--space-xs) 0 0; border: 0; border-top: 1px solid var(--color-muted-on-dark);
+      font-size: var(--text-md); color: var(--color-on-dark); font-weight: var(--weight-strong);
+    }
+    .route__line { grid-column: 1 / -1; grid-row: 3; width: auto; height: var(--stroke); }
+    .stop { grid-row: 4; padding-block: var(--space-md) 0; }
+    .stop::before { left: 0; top: calc(-1 * var(--space-sm) - var(--stroke)); width: var(--stroke); height: calc(var(--space-sm) * 2 + var(--stroke)); }
+    .stop--a { grid-column: 1; justify-self: start; }
+    .stop--b { grid-column: 2; justify-self: start; }
+    .stop--c { grid-column: 2; justify-self: end; text-align: right; }
+    .stop--c::before { left: auto; right: 0; }
+    .location__visit { grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-top: var(--space-2xl); }
+  }
+
+  /* Effect 3: the line draws left to right (top to bottom on phones), stops appear in turn. */
+  :global(.js) .route[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  :global(.js) .route:not(.is-visible) .route__line { clip-path: inset(0 0 100% 0); }
+  :global(.js) .route:not(.is-visible) .stop { opacity: 0; }
+  .route__line { transition: clip-path var(--dur) var(--ease-out); }
+  .stop { transition: opacity var(--dur-short) var(--ease-out); }
+  .stop--b { transition-delay: 250ms; }
+  .stop--c { transition-delay: 450ms; }
+  @media (min-width: 60rem) {
+    :global(.js) .route:not(.is-visible) .route__line { clip-path: inset(0 100% 0 0); }
+    .route__line { transition-duration: var(--dur-long); }
+    .stop--b { transition-delay: 450ms; }
+    .stop--c { transition-delay: 700ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .route:not(.is-visible) .route__line { clip-path: none; }
+    :global(.js) .route:not(.is-visible) .stop { opacity: 1; }
+    .route__line, .stop { transition: none; }
+  }
+</style>

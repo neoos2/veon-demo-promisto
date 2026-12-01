@@ -1,0 +1,59 @@
+---
+// trust — plaster field: documents as type (C-010), the award (B-F011) and the showroom (C-009). No reviews: there are none in the data.
+import Section from "../Section.astro";
+import Picture from "../Picture.astro";
+import FutureLink from "../FutureLink.astro";
+import { NOTE } from "../../data/site";
+const docs = [
+  "Витяги з реєстру речових прав",
+  "Витяги з Державного земельного кадастру",
+  "Містобудівна документація",
+  "Рішення селищної ради про зміни генплану",
+  "Зареєстрована торговельна марка «ПроМісто»",
+];
+---
+<Section id="trust" class="trust field field-plaster" rec="R-017,MA-R-003">
+  <div class="container grid12 trust__grid">
+    <h2 class="trust__h2">Документи і відзнака</h2>
+    <div class="trust__docs">
+      <ul class="docs">{docs.map((d) => <li>{d}</li>)}</ul>
+      <FutureLink note={NOTE}>Усі документи</FutureLink>
+    </div>
+    <figure class="award">
+      <Picture name="award" widths={[240, 480]} sizes="15rem" width={240} height={339}
+        alt="Сертифікат лауреата Business Olimp Awards: Сітіхауси PRO MISTO, номінація «Кращий проект столичного передмістя», 27 серпня 2025 року" />
+      <figcaption>«Український будівельний олімп»: кращий проєкт столичного передмістя</figcaption>
+    </figure>
+    <div class="showroom">
+      <p class="showroom__text">Готовий сітіхаус №5 з ремонтом від СітіРемонт — покажемо на показі.</p>
+      <FutureLink note={NOTE}>Ремонт від забудовника</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .trust__grid { row-gap: var(--space-xl); }
+  .trust__h2 { grid-column: 1 / -1; text-wrap: balance; }
+  .trust__docs { grid-column: 1 / -1; display: grid; gap: var(--space-md); justify-items: start; }
+  .docs { border-top: 1px solid var(--color-text); width: 100%; }
+  .docs li {
+    padding-block: var(--space-sm);
+    border-bottom: 1px solid var(--color-rule);
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.75rem); line-height: 1.2; letter-spacing: -0.01em;
+  }
+  .award { grid-column: 1 / -1; display: grid; gap: var(--space-sm); justify-items: start; }
+  .award :global(img) { width: 15rem; height: auto; border: 1px solid var(--color-rule); }
+  .award figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: 30ch; }
+  .showroom {
+    grid-column: 1 / -1;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-lg);
+    padding: var(--space-md) 0; border-top: var(--stroke) solid var(--color-text);
+  }
+  .showroom__text { font-size: var(--text-lead); font-weight: var(--weight-strong); max-width: 44ch; }
+  @media (min-width: 60rem) {
+    .trust__grid { row-gap: var(--space-2xl); }
+    .trust__docs { grid-column: 1 / span 8; }
+    .award { grid-column: 10 / span 3; align-self: start; }
+  }
+</style>

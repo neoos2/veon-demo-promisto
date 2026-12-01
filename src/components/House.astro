@@ -1,0 +1,124 @@
+---
+// One house drawn in section and to scale (concept.md «Signature»): width ∝ first-floor area,
+// the number over the roof, floors with rooms inside, price and actions under the ground line.
+import FutureLink from "./FutureLink.astro";
+import type { Home } from "../data/site";
+import { NOTE } from "../data/site";
+
+interface Props { home: Home; maxM2: number; active?: boolean; }
+const { home, maxM2, active = false } = Astro.props;
+const w = (home.firstFloorM2 / maxM2).toFixed(3);
+const twoStorey = home.floors.length > 0;
+const floorTotal = (rooms: { m2: number }[]) => rooms.reduce((a, r) => a + r.m2, 0);
+---
+<article class:list={["house", { "is-active": active, "house--flat": !twoStorey }]} id={`house-${home.id}`}
+  style={`--w:${w}; --chars:${home.figure.length}`} data-house={home.id} aria-labelledby={`house-${home.id}-title`}>
+  <div class="house__visual">
+    <p class="house__figure num" aria-hidden="true">{home.figure}</p>
+    <div class="house__shape">
+      {twoStorey && (
+        <svg class="house__roof" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <polygon points="0,40 50,1.5 100,40" />
+        </svg>
+      )}
+      <div class="house__box">
+        {twoStorey ? home.floors.map((f) => (
+          <div class="floor">
+            <p class="floor__name"><span>{f.name}</span> <span class="num">{f.area}</span></p>
+            <ul class="floor__rooms">{f.rooms.map((r) => (
+              <li class:list={["room", { "room--narrow": r.m2 / floorTotal(f.rooms) < 0.2 }]} style={`--a:${r.m2}`}>
+                <span class="room__label">{r.name}{r.shown && <span class="room__m2 num">{r.shown}</span>}</span>
+              </li>
+            ))}</ul>
+          </div>
+        )) : (
+          <div class="floor floor--flat">
+            <p class="floor__name"><span>Один рівень</span> <span class="num">22,8 м²</span></p>
+            <p class="floor__flat-note">Планування уточнює відділ продажу</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+  <div class="house__info">
+    <h3 id={`house-${home.id}-title`} class="house__title">{home.title}</h3>
+    <p class="house__price num">{home.price}</p>
+    {home.priceNote && <p class="house__note">{home.priceNote}</p>}
+    <div class="house__actions">
+      <a class="btn btn--dark" href="#visit">Записатися на показ</a>
+      <FutureLink note={NOTE}>{twoStorey ? "3D-тур і планування" : "Усі апартаменти"}</FutureLink>
+    </div>
+  </div>
+</article>
+
+<style>
+  .house { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; min-width: 0; width: calc(var(--w) * var(--house-unit)); max-width: 100%; }
+  .house__visual {
+    width: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    container-type: inline-size;
+    transform-origin: left bottom;
+  }
+  .house__figure {
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: min(var(--text-figure), calc(100cqi / (var(--chars) * 0.62)));
+    line-height: 0.8; letter-spacing: -0.04em;
+    margin-bottom: var(--space-sm);
+  }
+  .house__roof { display: block; width: 100%; height: var(--roof-h); overflow: visible; }
+  .house__roof polygon {
+    fill: var(--color-surface); stroke: var(--color-text); stroke-width: var(--stroke);
+    vector-effect: non-scaling-stroke; stroke-linejoin: miter;
+  }
+  .house__box {
+    display: grid;
+    background: var(--color-surface);
+    border: var(--stroke) solid var(--color-text);
+    border-top-width: 0;
+  }
+  .house--flat .house__box { border-top-width: var(--stroke); }
+  .floor {
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    min-height: var(--floor-h);
+  }
+  .floor + .floor { border-top: var(--stroke) solid var(--color-text); }
+  .floor__name {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-xs);
+    padding: var(--space-2xs) var(--space-xs);
+    font-size: var(--text-sm); font-weight: var(--weight-strong);
+    border-bottom: 1px solid var(--color-text);
+  }
+  /* Partitions: each room's width is proportional to its area. */
+  .floor__rooms { display: flex; align-items: stretch; min-height: 0; }
+  .room {
+    flex: var(--a) 1 0; min-width: 0;
+    display: flex; align-items: flex-end;
+    padding: var(--space-xs);
+    font-size: var(--text-sm); line-height: 1.2;
+  }
+  .room + .room { border-left: 1px solid var(--color-text); }
+  .room__label { display: grid; gap: var(--space-2xs); min-width: 0; overflow-wrap: anywhere; }
+  .room__m2 { color: var(--color-muted); }
+  .room--narrow { padding: var(--space-xs) 0; justify-content: center; flex-shrink: 0; min-width: calc(1lh + 2 * var(--space-xs) + var(--space-2xs)); }
+  .room--narrow .room__label { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow-wrap: normal; }
+  .floor--flat { align-content: stretch; }
+  .floor__flat-note { align-self: end; padding: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+
+  .house__info { display: grid; align-content: start; gap: var(--space-2xs); padding-top: var(--space-md); }
+  .house__title { font-size: var(--text-md); font-family: var(--font-body); font-weight: var(--weight-strong); letter-spacing: 0; }
+  .house__price { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-title); line-height: 1.1; }
+  .house__note { font-size: var(--text-sm); max-width: 32ch; }
+  .house__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); margin-top: var(--space-sm); }
+
+  /* Switch animation (effect 2): the incoming house grows from the previous one's scale. */
+  :global(.js) .house.is-entering .house__visual { animation: house-grow 450ms var(--ease-out) both; }
+  :global(.js) .house.is-entering .floor__rooms,
+  :global(.js) .house.is-entering .house__info { animation: house-fade 450ms var(--ease-out) both; }
+  @keyframes house-grow { from { transform: scale(var(--from, 1)); } to { transform: scale(1); } }
+  @keyframes house-fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .house.is-entering .house__visual,
+    :global(.js) .house.is-entering .floor__rooms,
+    :global(.js) .house.is-entering .house__info { animation: none; }
+  }
+</style>

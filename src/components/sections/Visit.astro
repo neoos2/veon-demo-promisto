@@ -1,0 +1,68 @@
+---
+// visit — graphite finale: the phone is the typographic centre (B-F014), real channels only, no form.
+import Section from "../Section.astro";
+import { contacts } from "../../data/site";
+---
+<Section id="visit" class="visit field field-dark">
+  <div class="container visit__grid">
+  <div class="visit__inner">
+    <h2>Записатися на показ</h2>
+    <a class="visit__phone num" href={`tel:${contacts.phone}`}>{contacts.phoneText}</a>
+    <p class="visit__hours">{contacts.hours}</p>
+    <div class="visit__actions">
+      <a class="btn btn--lime" href={`tel:${contacts.phone}`}>Подзвонити</a>
+      <a class="btn btn--line-light" href={contacts.telegram} rel="noopener">Написати в Telegram</a>
+      <a class="btn btn--line-light" href={contacts.viber}>Viber</a>
+      <a class="btn btn--line-light" href={contacts.whatsapp} rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <aside class="visit__place" aria-label="Адреса відділу продажу">
+    <p class="visit__label">Відділ продажу</p>
+    <p class="visit__addr">с. Перемога,<br />вул. Богдана Хмельницького, 3</p>
+    <p class="muted">Київська обл., 5 хвилин від Броварів</p>
+    <a class="btn btn--line-light" href={contacts.map} rel="noopener">Прокласти маршрут</a>
+    <dl class="visit__more">
+      <div><dt>Графік</dt><dd>Щодня, за попереднім записом</dd></div>
+      <div><dt>E-mail</dt><dd><a class="textlink" href={`mailto:${contacts.email}`}>{contacts.email}</a></dd></div>
+      <div><dt>На показі</dt><dd>Готовий сітіхаус №5 з ремонтом від СітіРемонт</dd></div>
+    </dl>
+  </aside>
+  </div>
+</Section>
+
+<style>
+  .visit { border-bottom: var(--stroke) solid var(--color-accent); }
+  .visit__grid { display: grid; gap: var(--space-2xl); }
+  .visit__inner { display: grid; gap: var(--space-md); justify-items: start; align-content: start; min-width: 0; }
+  .visit__place {
+    display: grid; gap: var(--space-sm); justify-items: start; align-content: start;
+    padding-top: var(--space-lg); border-top: 1px solid var(--color-rule-dark);
+  }
+  .visit__label { font-size: var(--text-sm); color: var(--color-muted-on-dark); }
+  .visit__addr { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-title); line-height: 1.15; }
+  .visit__phone {
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: clamp(1.75rem, 0.5rem + 6.6vw, 5rem); line-height: 1; letter-spacing: -0.03em;
+    color: var(--color-on-dark); text-decoration: none; white-space: nowrap;
+    border-bottom: var(--stroke) solid var(--color-accent);
+    padding-bottom: var(--space-2xs);
+    transition: border-color var(--dur-micro) var(--ease-out);
+    margin-top: var(--space-sm);
+  }
+  @media (hover: hover) { .visit__phone:hover { border-bottom-color: var(--color-brand); } }
+  .visit__hours { font-size: var(--text-lead); max-width: 34ch; }
+  .visit__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm); }
+  .visit__more { display: grid; gap: var(--space-sm); margin-top: var(--space-sm); padding-top: var(--space-md); border-top: 1px solid var(--color-rule-dark); width: 100%; }
+  .visit__more div { display: grid; gap: var(--space-2xs); }
+  .visit__more dt { font-size: var(--text-sm); color: var(--color-muted-on-dark); }
+  @media (max-width: 39.99rem) {
+    .visit__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .visit__actions .btn:first-child { grid-column: 1 / -1; }
+    .visit__actions .btn:nth-child(2) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 60rem) {
+    .visit__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--space-3xl); align-items: start; }
+    .visit__place { padding: var(--space-lg); border: 1px solid var(--color-rule-dark); }
+  }
+  @media (prefers-reduced-motion: reduce) { .visit__phone { transition: none; } }
+</style>

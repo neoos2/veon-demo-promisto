@@ -1,0 +1,132 @@
+---
+// homes — lime field, signature «Два будинки в масштабі» (concept.md п.2). Phones: a switcher 55 / 77 / Апартаменти.
+import Section from "../Section.astro";
+import House from "../House.astro";
+import FutureLink from "../FutureLink.astro";
+import { homes, NOTE } from "../../data/site";
+const maxM2 = Math.max(...homes.map((h) => h.firstFloorM2));
+---
+<Section id="homes" class="homes field field-lime" rec="R-015">
+  <div class="container">
+    <div class="homes__head">
+      <h2>Сітіхауси 55 і 77 м² — ціни й планування</h2>
+      <p class="homes__scale">Ширина будинку на схемі пропорційна площі першого поверху: 29,15 і 40,89&nbsp;м². Апартаменти — один рівень.</p>
+    </div>
+
+    <div class="homes__switch" role="group" aria-label="Тип житла" data-switch hidden>
+      {homes.map((h, i) => (
+        <button type="button" class="homes__tab" aria-pressed={i === 0 ? "true" : "false"} aria-controls={`house-${h.id}`} data-for={h.id}>{h.tab}</button>
+      ))}
+    </div>
+
+    <div class="homes__row" data-rec="R-014">
+      {homes.map((h, i) => <House home={h} maxM2={maxM2} active={i === 0} />)}
+    </div>
+
+    <p class="homes__commerce">
+      <span>Комерційні приміщення 28, 42 і 59&nbsp;м² — ціну уточнює відділ продажу.</span>
+      <FutureLink note={NOTE}>Комерційні приміщення</FutureLink>
+    </p>
+  </div>
+</Section>
+
+<script>
+  // Phone switcher: shows one house at a time; the new one grows from the previous one's scale (effect 2).
+  const sw = document.querySelector<HTMLElement>("[data-switch]");
+  const row = document.querySelector<HTMLElement>("#homes .homes__row");
+  if (sw && row) {
+    sw.hidden = false;
+    row.classList.add("is-switching");
+    const tabs = [...sw.querySelectorAll<HTMLButtonElement>("button[data-for]")];
+    const houses = [...row.querySelectorAll<HTMLElement>("[data-house]")];
+    const weight = (el: HTMLElement) => parseFloat(el.style.getPropertyValue("--w")) || 1;
+    const show = (id: string) => {
+      const prev = houses.find((h) => h.classList.contains("is-active"));
+      const next = houses.find((h) => h.dataset.house === id);
+      if (!next || next === prev) return;
+      houses.forEach((h) => h.classList.remove("is-active", "is-entering"));
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.for === id)));
+      next.style.setProperty("--from", prev ? String(weight(prev) / weight(next)) : "1");
+      next.classList.add("is-active");
+      void next.offsetWidth;
+      next.classList.add("is-entering");
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.for || "")));
+    sw.addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (i < 0 || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      const j = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      tabs[j].focus();
+      tabs[j].click();
+    });
+  }
+</script>
+
+<style>
+  .homes__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
+  .homes__scale { font-size: var(--text-sm); max-width: 44ch; }
+
+  .homes__switch {
+    display: flex; gap: var(--space-2xs);
+    overflow-x: auto; scrollbar-width: none;
+    margin-bottom: var(--space-lg);
+    padding: var(--space-2xs);
+    border: 1px solid var(--color-text); border-radius: var(--radius);
+    width: 100%; max-width: 30rem;
+  }
+  .homes__switch[hidden] { display: none; }
+  .homes__tab {
+    flex: 1 0 auto;
+    min-height: 2.75rem; padding: 0 var(--space-xs);
+    border: 0; border-radius: var(--radius);
+    background: transparent; color: var(--color-text);
+    font: var(--weight-strong) var(--text-md) / 1 var(--font-body);
+    white-space: nowrap; cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .homes__tab[aria-pressed="true"] { background: var(--color-text); color: var(--color-accent); }
+  @media (hover: hover) { .homes__tab[aria-pressed="false"]:hover { background: var(--color-on-dark); } }
+
+  .homes__row {
+    container-type: inline-size;
+    --house-unit: 100cqi;
+    --roof-h: 3rem;
+    --floor-h: 8rem;
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-xl);
+  }
+  :global(.js) .homes__row.is-switching :global(.house:not(.is-active)) { display: none; }
+
+  .homes__commerce {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md);
+    margin-top: var(--space-xl); padding-top: var(--space-md);
+    border-top: 1px solid var(--color-text);
+  }
+
+  @media (min-width: 60rem) {
+    .homes__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
+    .homes__head h2 { grid-column: 1 / span 8; text-wrap: balance; }
+    .homes__scale { grid-column: 9 / span 4; }
+    .homes__switch { display: none !important; }
+    .homes__row {
+      --house-unit: min(30rem, calc((100cqi - 3 * var(--space-2xl)) / 2.3));
+      --roof-h: 4.5rem;
+      --floor-h: 9rem;
+      grid-template-columns: auto auto auto minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: var(--space-2xl); row-gap: 0;
+      align-items: end;
+    }
+    /* The ground line: one graphite street under all three houses. */
+    .homes__row::after {
+      content: ""; grid-column: 1 / -1; grid-row: 1; align-self: end;
+      height: var(--stroke); background: var(--color-text);
+      margin-bottom: calc(-1 * var(--stroke));
+    }
+    .homes__row :global(.house) { grid-row: 1 / span 2; }
+    .homes__row :global(.house:nth-child(1)) { grid-column: 1; }
+    .homes__row :global(.house:nth-child(2)) { grid-column: 2; }
+    .homes__row :global(.house:nth-child(3)) { grid-column: 3; }
+    :global(.js) .homes__row.is-switching :global(.house:not(.is-active)) { display: grid; }
+  }
+</style>

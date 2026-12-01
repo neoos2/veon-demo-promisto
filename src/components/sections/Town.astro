@@ -1,0 +1,55 @@
+---
+// town — plaster field, large photo IMG_0312 on 7 columns, «90%» and a short list (C-007, B-F007, B-F008).
+import Section from "../Section.astro";
+import Picture from "../Picture.astro";
+---
+<Section id="town" class="town field field-plaster">
+  <div class="container grid12 town__grid">
+    <h2 class="town__h2">Двори без машин: 90% містечка — пішки</h2>
+    <figure class="town__photo">
+      <Picture name="town" widths={[640, 1000, 1400]} sizes="(min-width: 60rem) 58vw, 100vw" width={1400} height={1050}
+        alt="Дитячі будиночки з трав'яними дахами на дерев'яному настилі між рядами сітіхаусів" />
+      <figcaption>Дитячий майданчик між рядами сітіхаусів</figcaption>
+    </figure>
+    <div class="town__facts">
+      <p class="town__big num">90%</p>
+      <p class="town__big-note">території — пішохідна зона. Авто — головною дорогою і на паркуванні по периметру.</p>
+      <dl class="town__list">
+        <div><dt>400 сімей</dt><dd>закритий простір для заміського життя</dd></div>
+        <div><dt>Газ</dt><dd>містечко газифіковане</dd></div>
+        <div><dt>Понад 3000&nbsp;м²</dt><dd>комерційних приміщень</dd></div>
+        <div><dt>Школа і дитсадок</dt><dd>на генплані <span class="tag">заплановано</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .town__grid { row-gap: var(--space-lg); }
+  .town__h2 { grid-column: 1 / -1; text-wrap: balance; }
+  .town__photo { grid-column: 1 / -1; display: grid; gap: var(--space-xs); }
+  .town__photo :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .town__photo figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+  .town__facts { grid-column: 1 / -1; display: grid; align-content: start; gap: var(--space-sm); }
+  .town__big {
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: var(--text-figure); line-height: 0.85; letter-spacing: -0.04em;
+  }
+  .town__big-note { font-size: var(--text-lead); line-height: 1.4; max-width: 28ch; }
+  .town__list { margin-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+  .town__list div { display: grid; gap: var(--space-2xs); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+  .town__list dt { font-weight: var(--weight-strong); }
+  .town__list dd { color: var(--color-muted); }
+  .tag {
+    display: inline-block; margin-left: var(--space-xs); padding: 0 var(--space-xs);
+    border: 1px solid var(--color-text); border-radius: var(--radius);
+    font-size: var(--text-sm); color: var(--color-text);
+  }
+  @media (min-width: 60rem) {
+    .town__grid { row-gap: var(--space-2xl); }
+    .town__h2 { grid-column: 1 / span 8; }
+    .town__photo { grid-column: 1 / span 7; }
+    .town__facts { grid-column: 9 / span 4; }
+    .town__list div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); }
+  }
+</style>

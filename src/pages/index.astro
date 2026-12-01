@@ -1,0 +1,53 @@
+---
+// ProMisto homepage — design/concept.md «Вулиця фасадів». Block order: hero, homes, location, town, progress, buy, trust, visit.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ActionBar from "../components/ActionBar.astro";
+import Hero from "../components/sections/Hero.astro";
+import Homes from "../components/sections/Homes.astro";
+import Location from "../components/sections/Location.astro";
+import Town from "../components/sections/Town.astro";
+import Progress from "../components/sections/Progress.astro";
+import Buy from "../components/sections/Buy.astro";
+import Trust from "../components/sections/Trust.astro";
+import Visit from "../components/sections/Visit.astro";
+import { contacts } from "../data/site";
+
+const title = "Сітіхауси біля Броварів від 33 250 $ — PROMISTO";
+const description = "Сітіхауси 55 і 77 м² у закритому газифікованому містечку PROMISTO, с. Перемога, 5 хв від Броварів. Розтермінування від 30%. Запис на показ щодня.";
+
+// Structured data: only facts from veon/client.json (C-001…C-003, contacts).
+const address = {
+  "@type": "PostalAddress",
+  streetAddress: "вул. Богдана Хмельницького, 3",
+  addressLocality: "с. Перемога",
+  addressRegion: "Київська область",
+  addressCountry: "UA",
+};
+const jsonld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", name: "PROMISTO", telephone: contacts.phone, email: contacts.email, address,
+      sameAs: ["https://www.instagram.com/promisto.brovary/", "https://www.facebook.com/promisto.brovary", "https://www.tiktok.com/@promisto.brovary", "https://www.youtube.com/@Prodevelopmentbud"] },
+    { "@type": "Residence", name: "Містечко PROMISTO", address },
+    { "@type": "Product", name: "Сітіхаус 55 м²", offers: { "@type": "Offer", priceCurrency: "USD", price: "33250", priceSpecification: { "@type": "PriceSpecification", minPrice: "33250", priceCurrency: "USD" } } },
+    { "@type": "Product", name: "Сітіхаус 77 м²", offers: { "@type": "Offer", priceCurrency: "USD", price: "55080", priceSpecification: { "@type": "PriceSpecification", minPrice: "55080", priceCurrency: "USD" } } },
+    { "@type": "Product", name: "Апартаменти 22,8 м²", offers: { "@type": "Offer", priceCurrency: "USD", price: "22750" } },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} siteName="ProMisto - Місто, в якому є все!">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <Header slot="header" />
+  <Hero />
+  <Homes />
+  <Location />
+  <Town />
+  <Progress />
+  <Buy />
+  <Trust />
+  <Visit />
+  <Footer slot="footer" />
+  <ActionBar slot="footer" />
+</Base>

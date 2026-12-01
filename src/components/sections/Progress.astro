@@ -1,0 +1,97 @@
+---
+// progress — white field: three queues at a glance (C-006) and the latest dated photos (I-022: date under the photo).
+import Section from "../Section.astro";
+import Picture from "../Picture.astro";
+import FutureLink from "../FutureLink.astro";
+import { NOTE } from "../../data/site";
+
+const queues = [
+  // C-006 gives statuses only, no percentages: full, hatched (partly) and empty.
+  { name: "І черга", status: "введена в експлуатацію", kind: "full" },
+  { name: "ІІ черга", status: "частково введена в експлуатацію", kind: "partial" },
+  { name: "ІІІ черга", status: "3 квартал 2027", kind: "empty" },
+];
+const photos = [
+  { name: "progress-5023", date: "2026-11-30", text: "30.11.2026", alt: "Двоповерхові будинки в риштуванні: монтаж утеплення й оздоблення фасадів", caption: "Оздоблення фасадів" },
+  { name: "progress-4958", date: "2026-11-30", text: "30.11.2026", alt: "Дитячий ігровий комплекс зі спуском перед лаймовими й цегляними фасадами", caption: "Дитячий майданчик між будинками" },
+  { name: "progress-5750", date: "2026-10-31", text: "31.10.2026", alt: "Ряд сітіхаусів із дерев'яними й світлими фасадами вздовж бруківки і газону", caption: "Готовий ряд сітіхаусів" },
+];
+---
+<Section id="progress" class="progress field field-white">
+  <div class="container">
+    <div class="progress__head">
+      <h2>Генплан і черги будівництва</h2>
+      <div class="progress__links">
+        <FutureLink note={NOTE}>Інтерактивний генплан</FutureLink>
+        <FutureLink note={NOTE}>Хід будівництва</FutureLink>
+      </div>
+    </div>
+
+    <ol class="queues" data-reveal aria-label="Стан черг">
+      {queues.map((q, i) => (
+        <li class={`queue queue--${q.kind}`} style={`--i:${i}`}>
+          <span class="queue__bar" aria-hidden="true">
+            {q.kind === "full" && <span class="queue__fill"></span>}
+            {q.kind === "partial" && (
+              <svg class="queue__fill queue__hatch" focusable="false">
+                <defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="10" /></pattern></defs>
+                <rect width="100%" height="100%" fill="url(#hatch)" />
+              </svg>
+            )}
+          </span>
+          <span class="queue__name">{q.name}</span>
+          <span class="queue__status">{q.status}</span>
+        </li>
+      ))}
+    </ol>
+
+    <ul class="shots">
+      {photos.map((p) => (
+        <li>
+          <figure class="shot">
+            <Picture name={p.name} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 30vw, 100vw" width={1200} height={800} alt={p.alt} />
+            <figcaption><time datetime={p.date} class="num">{p.text}</time> {p.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .progress__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
+  .progress__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+  .queues { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
+  .queue { display: grid; gap: var(--space-2xs); }
+  .queue__bar { display: block; height: var(--space-lg); border: var(--stroke) solid var(--color-text); background: var(--color-surface); overflow: hidden; }
+  .queue__fill {
+    display: block; width: 100%; height: 100%; background: var(--color-text);
+    transform-origin: left center;
+  }
+  .queue__hatch { background: none; }
+  .queue__hatch pattern rect { fill: var(--color-text); }
+  .queue__name { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-title); line-height: 1.1; margin-top: var(--space-xs); }
+  .queue__status { color: var(--color-muted); }
+  .shots { display: grid; gap: var(--space-lg); }
+  .shot { display: grid; gap: var(--space-xs); }
+  .shot :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .shot figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+  .shot time { font-weight: var(--weight-strong); color: var(--color-text); margin-right: var(--space-2xs); }
+
+  @media (min-width: 60rem) {
+    .progress__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; margin-bottom: var(--space-2xl); }
+    .queues { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; margin-bottom: var(--space-2xl); }
+    .queue + .queue .queue__bar { border-left-width: 0; }
+    .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  }
+
+  /* Effect 4: segments fill to their status in turn. */
+  :global(.js) .queues[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  :global(.js) .queues:not(.is-visible) .queue__fill { transform: scaleX(0); }
+  .queue__fill { transition: transform 500ms var(--ease-out); transition-delay: calc(var(--i) * 120ms); }
+  @media (min-width: 60rem) { .queue__fill { transition-duration: 700ms; } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .queues:not(.is-visible) .queue__fill { transform: none; }
+    .queue__fill { transition: none; }
+  }
+</style>

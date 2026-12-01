@@ -1,0 +1,78 @@
+/* Hallmark · shape: street of facades (offer after hero, colour fields per section) · genre: editorial · theme: custom · job: buy + visit · idea: "Головна як прогулянка рядом сітіхаусів PROMISTO: кожен розділ — фасад у реальному матеріалі містечка, будинки в розрізі й у масштабі з поверхами, кімнатами й ціною" · vibe: "чесний, будівельний, світлий, точний, по-сусідськи" · surface: absolute
+ * paper: #F3F2EC plaster · accent: #C4D33F lime field + #1F6B3B brand green · display: Geologica · body: IBM Plex Sans · hero: H1 on plaster over a full-width panorama of real facades, lime price plaque half over the photo edge · nav: graphite slab, word anchors, phone and lime action · footer: graphite colophon block with anchors, future pages and socials · imagery: client photos · signature: two houses in section and to scale on a lime field, 55 and 77 over the roofs, rooms inside, price under each
+ * axes: plaster/Geologica/lime · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the page argues by facts not by tone; answered with prices and statuses stated plainly (no rounding, "на генплані" instead of "є") */
+/* Hallmark · waive 7b · #FFFFFF as --color-surface (#progress field, house sections) and as text on deep green #1F6B3B · design/concept.md «Кольори (ролі)» fixes pure white for dense information and for text on the brand green (6.51:1); the approved concept outranks the gate */
+/* Hallmark · waive 23 · lime price plaque ~15% of the 1280x800 first screen · posture: full-palette is declared on purpose: lime is the facade field of the town (concept.md «Look»), not a signal; recorded in decisions.md */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md); values come from design/concept.md (veon-concept). */
+:root {
+  /* Colour roles — concept.md «Дизайн-система для FULL» */
+  --color-bg: #F3F2EC;          /* plaster */
+  --color-surface: #FFFFFF;     /* dense information */
+  --color-text: #1D2321;        /* graphite: frames, roofs */
+  --color-muted: #545C58;       /* secondary text on light */
+  --color-muted-on-dark: #B9C0BC;
+  --color-primary: #1F6B3B;     /* deep brand green: buttons, links on light */
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C4D33F;      /* lime facade: fields, price plaque, button on graphite */
+  --color-accent-ink: #1D2321;  /* only graphite text on lime (9.69:1) */
+  --color-brand: #5AC764;       /* logo green, marks on graphite only */
+  --color-dark: #1D2321;        /* graphite field */
+  --color-on-dark: #F3F2EC;
+  --color-rule: #CFCEC4;        /* hairline on plaster */
+  --color-rule-dark: #3D4643;   /* hairline on graphite */
+  --color-focus: #1D2321;
+
+  /* Type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 700;
+  --text-sm: clamp(0.875rem, 0.84rem + 0.1vw, 0.9375rem);     /* 14 → 15 */
+  --text-md: clamp(1rem, 0.96rem + 0.1vw, 1.0625rem);         /* 16 → 17 */
+  --text-lead: clamp(1.25rem, 1.18rem + 0.19vw, 1.375rem);    /* 20 → 22 */
+  --text-title: clamp(1.5rem, 1.33rem + 0.57vw, 2rem);        /* 24 → 32 */
+  --text-section: clamp(2rem, 1.47rem + 1.9vw, 3.25rem);      /* 32 → 52 */
+  --text-display: clamp(2.125rem, 1.06rem + 4.2vw, 5rem);     /* 34 → 80 */
+  --text-figure: clamp(5.5rem, 3.2rem + 8.4vw, 12.5rem);      /* 88 → 200 */
+  --leading-body: 1.55;
+  --leading-head: 1.08;
+
+  /* Space: 8 · 16 · 24 · 32 · 48 · 72 · 112 */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+  --section-gap: clamp(4.5rem, 3.2rem + 4.2vw, 7rem);         /* 72 → 112 */
+  --space: clamp(1.25rem, -0.1rem + 5.6vw, 5rem);              /* page gutter 20 → 80 */
+  --container: 80rem;                                          /* 1280 */
+  --gap-columns: clamp(1rem, 0.6rem + 1.2vw, 2rem);
+
+  /* Shape and chrome */
+  --radius: 2px;
+  --stroke: 3px;
+  --header-h: 3.5rem;
+  --bar-h: 3.75rem;
+  --control-h: 3.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.6, 0, .3, 1);
+  --dur-micro: 180ms;
+  --dur-short: 220ms;
+  --dur: 600ms;
+  --dur-long: 800ms;
+
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-menu: 400;
+}
+@media (min-width: 60rem) {
+  :root { --header-h: 4.5rem; }
+}

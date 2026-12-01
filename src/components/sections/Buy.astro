@@ -1,0 +1,52 @@
+---
+// buy — deep green field: one figure «від 30%» with the terms note beside it (B-F005, C-001; months are not shown, I-015).
+import Section from "../Section.astro";
+import { contacts } from "../../data/site";
+---
+<Section id="buy" class="buy field field-green">
+  <div class="container grid12 buy__grid">
+    <h2 class="buy__h2">Як купити сітіхаус: перший внесок від 30%</h2>
+    <div class="buy__figure">
+      <p class="buy__big num"><span class="buy__from">від</span> 30%</p>
+      <p class="buy__lead">Перший внесок при розтермінуванні від забудовника. Строки розтермінування уточнює відділ продажу.</p>
+    </div>
+    <dl class="buy__terms">
+      <div>
+        <dt>Повна оплата</dt>
+        <dd><span class="num">1&nbsp;496&nbsp;250&nbsp;грн</span> за сітіхаус 55&nbsp;м² (<span class="num">33&nbsp;250&nbsp;$</span>)</dd>
+      </div>
+      <div>
+        <dt>Для військових</dt>
+        <dd>Окремі умови. Деталі — у відділі продажу.</dd>
+      </div>
+    </dl>
+    <div class="buy__actions">
+      <a class="btn btn--lime" href={`tel:${contacts.phone}`}>Подзвонити</a>
+      <a class="btn btn--line-light" href={contacts.telegram} rel="noopener">Написати в Telegram</a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .buy__grid { row-gap: var(--space-xl); }
+  .buy__h2 { grid-column: 1 / -1; text-wrap: balance; }
+  .buy__figure { grid-column: 1 / -1; display: grid; gap: var(--space-md); }
+  .buy__big {
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: var(--text-figure); line-height: 0.85; letter-spacing: -0.04em;
+  }
+  .buy__from { font-size: 0.32em; letter-spacing: -0.01em; vertical-align: 0.15em; }
+  .buy__lead { font-size: var(--text-lead); line-height: 1.4; max-width: 30ch; }
+  .buy__terms { grid-column: 1 / -1; border-top: 1px solid var(--color-on-primary); }
+  .buy__terms div { display: grid; gap: var(--space-2xs); padding-block: var(--space-md); border-bottom: 1px solid var(--color-on-primary); }
+  .buy__terms dt { font-weight: var(--weight-strong); }
+  .buy__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+  @media (max-width: 39.99rem) { .buy__actions .btn { flex: 1 1 100%; } }
+  @media (min-width: 60rem) {
+    .buy__h2 { grid-column: 1 / span 8; }
+    .buy__figure { grid-column: 1 / span 8; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: var(--space-xl); padding-right: var(--space-xl); }
+    .buy__lead { padding-bottom: var(--space-xs); }
+    .buy__terms { grid-column: 9 / span 4; align-self: end; }
+    .buy__actions { grid-column: 9 / span 4; }
+  }
+</style>

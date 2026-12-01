@@ -1,0 +1,136 @@
+---
+// Graphite slab header (concept.md «Навігація»): word anchors, phone as text, lime action.
+// Under 86rem the anchors move into a full-screen menu (<details>, works without scripts).
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { anchors, contacts, futurePages, NOTE } from "../data/site";
+---
+<header class="hdr field-dark" data-rec="R-022,R-021">
+  <div class="container hdr__bar">
+    <Logo />
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__actions">
+      <a class="hdr__phone num" href={`tel:${contacts.phone}`}>{contacts.phoneText}</a>
+      <a class="btn btn--lime hdr__cta" href="#visit">Записатися на показ</a>
+      <details class="menu" data-menu>
+        <summary class="menu__btn">
+          <span class="menu__icon" aria-hidden="true"><span></span><span></span></span>
+          <span class="menu__label-open">Меню</span><span class="menu__label-close">Закрити</span>
+        </summary>
+        <div class="menu__panel field-dark">
+          <div class="container menu__inner">
+            <nav aria-label="Розділи сторінки, меню">
+              <ul class="menu__anchors">
+                {anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+              </ul>
+            </nav>
+            <div class="menu__pages">
+              <p class="menu__group">Сторінки сайту</p>
+              <ul>
+                {futurePages.map((p) => <li><FutureLink note={NOTE}>{p}</FutureLink></li>)}
+              </ul>
+            </div>
+            <div class="menu__contact">
+              <a class="btn btn--lime" href={`tel:${contacts.phone}`}>Подзвонити</a>
+              <a class="btn btn--line-light" href={contacts.telegram} rel="noopener">Telegram</a>
+              <a class="btn btn--line-light" href={contacts.viber}>Viber</a>
+              <a class="btn btn--line-light" href={contacts.whatsapp} rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Close the menu after choosing an anchor and on Escape; the menu itself works without this script.
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (menu) {
+    menu.addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest(".menu__panel a")) menu.open = false;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: var(--z-nav); border-bottom: 1px solid var(--color-rule-dark); }
+  .hdr__bar { display: flex; align-items: center; gap: var(--space-md); min-height: var(--header-h); }
+  .hdr__nav { display: none; margin-inline-start: auto; }
+  .hdr__nav ul { display: flex; gap: var(--space-md); }
+  .hdr__nav a, .hdr__phone {
+    display: inline-flex; align-items: center; min-height: 2.75rem;
+    font-size: var(--text-sm); font-weight: var(--weight-strong);
+    color: var(--color-on-dark); text-decoration: none; white-space: nowrap;
+    border-bottom: var(--stroke) solid transparent;
+    transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .hdr__nav a:hover, .hdr__phone:hover { border-bottom-color: var(--color-brand); }
+  }
+  .hdr__actions { display: flex; align-items: center; gap: var(--space-md); margin-inline-start: auto; }
+  .hdr__phone, .hdr__cta { display: none; }
+  .hdr__cta { min-height: 2.75rem; }
+
+  .menu__btn {
+    display: inline-flex; align-items: center; gap: var(--space-xs);
+    min-height: 2.75rem; padding: 0 var(--space-sm);
+    border: 1px solid var(--color-muted-on-dark); border-radius: var(--radius);
+    font-weight: var(--weight-strong); color: var(--color-on-dark);
+    cursor: pointer; list-style: none; user-select: none;
+  }
+  .menu__btn::-webkit-details-marker { display: none; }
+  .menu__icon { display: grid; gap: var(--space-2xs); width: 1.125rem; }
+  .menu__icon span { display: block; height: 2px; background: var(--color-on-dark); transition: transform var(--dur-short) var(--ease-in-out); }
+  .menu[open] .menu__icon span:first-child { transform: translateY(3px) rotate(45deg); }
+  .menu[open] .menu__icon span:last-child { transform: translateY(-3px) rotate(-45deg); }
+  .menu__label-close, .menu[open] .menu__label-open { display: none; }
+  .menu[open] .menu__label-close { display: inline; }
+
+  .menu__panel {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: var(--z-menu);
+    overflow-y: auto; overscroll-behavior: contain;
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+  .menu__inner { display: grid; gap: var(--space-xl); }
+  .menu__anchors { display: grid; }
+  .menu__anchors a {
+    display: flex; align-items: center; min-height: 3.25rem;
+    font-family: var(--font-display); font-weight: var(--weight-display);
+    font-size: var(--text-title); letter-spacing: -0.01em;
+    color: var(--color-on-dark); text-decoration: none; white-space: nowrap;
+    border-bottom: 1px solid var(--color-rule-dark);
+  }
+  .menu__group { font-size: var(--text-sm); color: var(--color-muted-on-dark); margin-bottom: var(--space-xs); }
+  .menu__pages ul { display: grid; column-gap: var(--space-md); }
+  .menu__pages :global(.future-link) { white-space: nowrap; }
+  @media (min-width: 40rem) { .menu__pages ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .menu__pages :global(.future-link__note[aria-hidden="true"]) { left: 0; transform: translate(0, -4px); }
+  .menu__pages :global(.future-link:hover .future-link__note),
+  .menu__pages :global(.future-link:focus-visible .future-link__note) { transform: translate(0, 0); }
+  .menu__contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+  .menu__contact .btn:first-child { grid-column: 1 / -1; }
+
+  @media (min-width: 40rem) {
+    .hdr__phone, .hdr__cta { display: inline-flex; }
+  }
+  @media (min-width: 86rem) {
+    .hdr__nav { display: block; }
+    .hdr__actions { margin-inline-start: 0; }
+    .menu { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu__icon span, .hdr__nav a, .hdr__phone { transition: none; }
+  }
+</style>

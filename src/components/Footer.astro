@@ -1,0 +1,62 @@
+---
+// Footer — continuation of the graphite field (concept.md «Футер»): logo → top, anchors, future pages, socials (R-025).
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { anchors, contacts, futurePages, socials, NOTE } from "../data/site";
+---
+<footer class="ftr field-plaster">
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <Logo tone="dark" />
+      <p class="ftr__slogan">Місто, в якому є все!</p>
+      <p class="ftr__contact">
+        <a class="textlink num" href={`tel:${contacts.phone}`}>{contacts.phoneText}</a><br />
+        <a class="textlink" href={`mailto:${contacts.email}`}>{contacts.email}</a><br />
+        <span class="muted">{contacts.addressShort}</span>
+      </p>
+    </div>
+    <nav class="ftr__col" aria-label="Розділи сторінки, футер">
+      <p class="ftr__title">На цій сторінці</p>
+      <ul>{anchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}</ul>
+    </nav>
+    <div class="ftr__col ftr__col--pages">
+      <p class="ftr__title">Сторінки сайту</p>
+      <ul>{futurePages.map((p) => <li><FutureLink note={NOTE}>{p}</FutureLink></li>)}</ul>
+    </div>
+    <div class="ftr__col" data-rec="R-025,SM-R-010">
+      <p class="ftr__title">Соцмережі</p>
+      <ul>{socials.map((s) => <li><a href={s.href} rel="noopener">{s.name}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="container ftr__base">
+    <p class="muted">PROMISTO, с. Перемога, Київська обл.</p>
+    <FutureLink note={NOTE}>Політика конфіденційності</FutureLink>
+  </div>
+</footer>
+
+<style>
+  .ftr { padding-block: var(--space-2xl) var(--space-lg); font-size: var(--text-sm); }
+  .ftr__grid { display: grid; gap: var(--space-xl); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ftr__brand { grid-column: 1 / -1; display: grid; gap: var(--space-sm); justify-items: start; }
+  .ftr__slogan { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-lead); }
+  .ftr__contact { line-height: 2; font-size: var(--text-md); }
+  .ftr__title { color: var(--color-muted); margin-bottom: var(--space-xs); }
+  .ftr__col a, .ftr__col :global(.future-link) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .ftr__col a { color: var(--color-text); text-decoration: none; white-space: nowrap; }
+  @media (hover: hover) { .ftr__col a:hover { text-decoration: underline; text-underline-offset: 0.3em; } }
+  .ftr__col--pages { grid-column: 1 / -1; }
+  .ftr__col--pages ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); }
+  .ftr__col--pages :global(.future-link) { white-space: nowrap; }
+  .ftr__col--pages :global(.future-link__note[aria-hidden="true"]) { left: 0; transform: translate(0, -4px); }
+  .ftr__col--pages :global(.future-link:hover .future-link__note),
+  .ftr__col--pages :global(.future-link:focus-visible .future-link__note) { transform: translate(0, 0); }
+  .ftr__base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);
+    margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule);
+  }
+  @media (max-width: 23rem) { .ftr__col--pages ul { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 60rem) {
+    .ftr__grid { grid-template-columns: 4fr 2fr 4fr 2fr; }
+    .ftr__brand, .ftr__col--pages { grid-column: auto; }
+  }
+</style>
